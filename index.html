@@ -19,11 +19,6 @@
 (function () {
   // 記録先（メルマガ配信スクリプトのウェブアプリ）
   var LOG = 'https://script.google.com/macros/s/AKfycbyFamnX7ERPCzv_NUsKowPNGvu-yQjboYrptpFl4v3f0mqziKzBts9KNs951PKOZP3Y/exec';
-  // 小笠原企画が案内する行き先（ここに無いURLには「小笠原企画以外のサイトです」と添える）
-  var ALLOW = ['opd-kikaku.net', 'note.com', 'youtube.com', 'youtu.be',
-               'ashitanochintaipj.com', 'airbnb.jp', 'airbnb.com', 'instagram.com',
-               'x.com', 'threads.net', 'threads.com', 'facebook.com', 'wixsite.com'];
-
   var q = new URLSearchParams(location.search);
   var k = q.get('k') || '', u = q.get('u') || '', i = q.get('i') || '';
   var box = document.getElementById('box'), msg = document.getElementById('msg');
@@ -31,9 +26,6 @@
   var url;
   try { url = new URL(u); } catch (e) { url = null; }
   if (!url || !/^https?:$/.test(url.protocol)) { msg.textContent = 'リンクが正しくありません。'; return; }
-
-  var host = url.hostname.toLowerCase();
-  var ok = ALLOW.some(function (d) { return host === d || host.slice(-(d.length + 1)) === '.' + d; });
 
   // 記録（失敗しても移動は止めない）
   if (k) {
@@ -44,7 +36,7 @@
   }
 
   // 自動では移動しない。行き先を見せて、押してもらう（2026-12-20 太一さんの方針）
-  msg.textContent = (ok ? '' : '小笠原企画以外のサイトです。') + '次のページへ移動します。';
+  msg.textContent = '次のページへ移動します。';
   var a = document.createElement('a'); a.className = 'btn'; a.href = url.href; a.rel = 'noopener';
   a.textContent = 'ページを開く';
   var p = document.createElement('p'); p.className = 'url'; p.textContent = url.href;
