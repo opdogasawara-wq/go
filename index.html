@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>小笠原企画</title>
+<style>
+  body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;color:#333;margin:0}
+  .box{max-width:520px;margin:56px auto;padding:0 24px;text-align:center;line-height:1.9}
+  a.btn{display:inline-block;padding:14px 28px;background:#222;color:#fff;border-radius:10px;text-decoration:none}
+  .url{font-size:12px;color:#888;word-break:break-all}
+</style>
+</head>
+<body>
+<div class="box" id="box"><p>小笠原企画</p><p id="msg">ページを開いています…</p></div>
+<script>
+(function () {
+  // 記録先（メルマガ配信スクリプトのウェブアプリ）
+  var LOG = 'https://script.google.com/macros/s/AKfycbyFamnX7ERPCzv_NUsKowPNGvu-yQjboYrptpFl4v3f0mqziKzBts9KNs951PKOZP3Y/exec';
+  // 自動で移動してよい行き先（ここに無いURLは、押して開くボタンだけ出す）
+  var ALLOW = ['opd-kikaku.net', 'note.com', 'youtube.com', 'youtu.be',
+               'ashitanochintaipj.com', 'airbnb.jp', 'airbnb.com', 'instagram.com',
+               'x.com', 'threads.net', 'threads.com', 'facebook.com', 'wixsite.com'];
+
+  var q = new URLSearchParams(location.search);
+  var k = q.get('k') || '', u = q.get('u') || '', i = q.get('i') || '';
+  var box = document.getElementById('box'), msg = document.getElementById('msg');
+
+  var url;
+  try { url = new URL(u); } catch (e) { url = null; }
+  if (!url || !/^https?:$/.test(url.protocol)) { msg.textContent = 'リンクが正しくありません。'; return; }
+
+  var host = url.hostname.toLowerCase();
+  var ok = ALLOW.some(function (d) { return host === d || host.slice(-(d.length + 1)) === '.' + d; });
+
+  // 記録（失敗しても移動は止めない）
+  if (k) {
+    try {
+      fetch(LOG + '?k=' + encodeURIComponent(k) + '&u=' + encodeURIComponent(url.href) +
+            '&i=' + encodeURIComponent(i), { mode: 'no-cors', keepalive: true });
+    } catch (e) {}
+  }
+
+  if (ok) {
+    setTimeout(function () { location.replace(url.href); }, 200);
+    msg.innerHTML = 'ページを開いています…<br><span class="url"></span>';
+    msg.querySelector('.url').textContent = url.href;
+  } else {
+    msg.textContent = '次のページを開きます。';
+    var a = document.createElement('a'); a.className = 'btn'; a.href = url.href; a.textContent = 'ページを開く';
+    var p = document.createElement('p'); p.className = 'url'; p.textContent = url.href;
+    box.appendChild(a); box.appendChild(p);
+  }
+})();
+</script>
+<noscript><div class="box"><p>JavaScriptをオンにしてください。</p></div></noscript>
+</body>
+</html>
