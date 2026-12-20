@@ -14,12 +14,12 @@
 </style>
 </head>
 <body>
-<div class="box" id="box"><p>小笠原企画</p><p id="msg">ページを開いています…</p></div>
+<div class="box" id="box"><p>小笠原企画</p><p id="msg">読み込んでいます…</p></div>
 <script>
 (function () {
   // 記録先（メルマガ配信スクリプトのウェブアプリ）
   var LOG = 'https://script.google.com/macros/s/AKfycbyFamnX7ERPCzv_NUsKowPNGvu-yQjboYrptpFl4v3f0mqziKzBts9KNs951PKOZP3Y/exec';
-  // 自動で移動してよい行き先（ここに無いURLは、押して開くボタンだけ出す）
+  // 小笠原企画が案内する行き先（ここに無いURLには「小笠原企画以外のサイトです」と添える）
   var ALLOW = ['opd-kikaku.net', 'note.com', 'youtube.com', 'youtu.be',
                'ashitanochintaipj.com', 'airbnb.jp', 'airbnb.com', 'instagram.com',
                'x.com', 'threads.net', 'threads.com', 'facebook.com', 'wixsite.com'];
@@ -43,16 +43,12 @@
     } catch (e) {}
   }
 
-  if (ok) {
-    setTimeout(function () { location.replace(url.href); }, 200);
-    msg.innerHTML = 'ページを開いています…<br><span class="url"></span>';
-    msg.querySelector('.url').textContent = url.href;
-  } else {
-    msg.textContent = '次のページを開きます。';
-    var a = document.createElement('a'); a.className = 'btn'; a.href = url.href; a.textContent = 'ページを開く';
-    var p = document.createElement('p'); p.className = 'url'; p.textContent = url.href;
-    box.appendChild(a); box.appendChild(p);
-  }
+  // 自動では移動しない。行き先を見せて、押してもらう（2026-12-20 太一さんの方針）
+  msg.textContent = (ok ? '' : '小笠原企画以外のサイトです。') + '次のページへ移動します。';
+  var a = document.createElement('a'); a.className = 'btn'; a.href = url.href; a.rel = 'noopener';
+  a.textContent = 'ページを開く';
+  var p = document.createElement('p'); p.className = 'url'; p.textContent = url.href;
+  box.appendChild(a); box.appendChild(p);
 })();
 </script>
 <noscript><div class="box"><p>JavaScriptをオンにしてください。</p></div></noscript>
